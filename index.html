@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pide tu tarta en La Espátula</title>
+<meta name="description" content="Elige cómo quieres la tarta, mira el precio y pídela por WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#BFE3D2">
+<meta property="og:title" content="Pide tu tarta en La Espátula">
+<meta property="og:description" content="Elige cómo la quieres, mira el precio y pídela por WhatsApp.">
+<meta property="og:image" content="https://ethandylan520-gif.github.io/tartas-ejemplo-laespatula/portada.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Pacifico&family=Shrikhand&display=swap" rel="stylesheet">
+<style>
+:root{--rotulo:Shrikhand,"Cooper Black",Georgia,serif}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-padding:17.500rem 0 7rem}
+body{font:400 1.125rem/1.45 "Hanken Grotesk","Segoe UI",system-ui,sans-serif;color:#3A1D16;background:#FFFDF8}
+button,input,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #3A1D16;outline-offset:3px}
+.cabeza{background:#BFE3D2;padding:1.1rem 1.1rem .4rem;text-align:center}
+.casa{font-weight:700;line-height:1.2}.casa small{display:block;font-weight:400;font-size:1rem}
+h1{margin:.7rem 0 .4rem;font:400 clamp(2.700rem,12.500vw,4.600rem)/1 var(--rotulo);color:#B5152D;text-wrap:balance}
+.cabeza>p:last-child{max-width:24rem;margin:0 auto}
+.escaparate{position:sticky;top:0;z-index:5;height:clamp(188px,31vh,250px);background:#BFE3D2}
+.escaparate::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:11px;background:radial-gradient(circle at 11px 0,#BFE3D2 10.500px,transparent 11px) 50% 0/22px 11px repeat-x}
+.escaparate svg{display:block;width:100%;height:100%}
+.escaparate svg .blonda{fill:#fff}.escaparate svg .calado{fill:#BFE3D2}.escaparate svg .centro{fill:#DDF1E7}
+form{padding:2.200rem 1.100rem 0;max-width:38rem;margin:0 auto}
+fieldset,.grupo{border:0;padding:0;margin:0 0 1.900rem;min-width:0}
+h2{margin:0 0 .8rem;font:400 1.750rem/1.1 var(--rotulo);color:#B5152D}
+legend,.etq{display:block;padding:0;margin-bottom:.5rem;font-weight:700}
+.fichas{display:flex;flex-wrap:wrap;gap:.55rem}
+.ficha{position:relative;cursor:pointer}
+.ficha input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ficha span{display:flex;align-items:center;gap:.45rem;min-height:3rem;padding:.4rem 1rem;border:2px solid #DCCFC4;border-radius:14px;background:#fff;line-height:1.2}
+.ficha small{color:#6E544B;font-size:1rem;white-space:nowrap}
+.ficha i{flex:none;width:1.300rem;height:1.300rem;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(58,29,22,.25)}
+.ficha input:checked+span{border-color:#B5152D;background:#B5152D;color:#fff;font-weight:600}
+.ficha input:checked+span small{color:#fff}.ficha input:checked+span i{box-shadow:0 0 0 2px #fff}
+.ficha input:focus-visible+span{outline:3px solid #3A1D16;outline-offset:3px}
+.tallas{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem}
+.tallas .ficha span{flex-direction:column;justify-content:center;gap:.1rem;min-height:4.500rem;padding:.4rem .1rem}
+.tallas b{font:400 1.750rem/1 var(--rotulo)}
+.campo{margin-bottom:1.300rem}
+.campo input,.campo textarea{display:block;width:100%;min-height:3.200rem;padding:.6rem .9rem;border:2px solid #DCCFC4;border-radius:14px;background:#fff}
+.campo textarea{min-height:5rem;resize:vertical}
+.campo [aria-invalid=true]{border-color:#B5152D}
+.nota{margin-top:.4rem;color:#6E544B;font-size:1rem}
+.error{margin-top:.4rem;color:#B5152D;font-weight:700}
+.barra{position:sticky;bottom:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 -1.100rem;padding:.7rem 1.100rem calc(.7rem + env(safe-area-inset-bottom));background:#FFFDF8;border-top:2px solid #DCCFC4}
+.barra output{display:block;font:400 2.200rem/1 var(--rotulo);white-space:nowrap}
+.barra small{display:block;font-size:.95rem;line-height:1.2;color:#6E544B}
+.boton{display:flex;align-items:center;justify-content:center;min-height:3.400rem;padding:.5rem 1.500rem;border:0;border-radius:14px;background:#B5152D;color:#fff;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}
+.barra .boton{padding-inline:clamp(.9rem,4vw,1.500rem);white-space:nowrap}
+.boton.claro{background:none;color:#3A1D16;border:2px solid #3A1D16}
+dialog{width:min(100% - 1.600rem,32rem);max-height:calc(100dvh - 1.600rem);margin:auto;padding:1.500rem 1.200rem;border:0;border-radius:22px;background:#FFFDF8;color:inherit;overflow:auto}
+dialog::backdrop{background:rgba(58,29,22,.6)}
+dialog h2{margin-bottom:.3rem}
+.globo{margin:1rem 0 1.200rem;padding:.9rem 1rem;border-radius:4px 16px 16px;background:#DDF6CF;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.acciones{display:grid;gap:.6rem}
+footer{padding:1.300rem 1.100rem 1.600rem;text-align:center;font-size:1rem;color:#6E544B}
+@media (max-height:520px){.escaparate,.barra{position:static}html{scroll-padding:1rem 0}}
+@media (min-width:960px){html{scroll-padding:2rem 0 7rem}.cabeza,.escaparate{position:fixed;left:0;width:46%}.cabeza{top:0;height:12.500rem;padding-top:1.600rem}h1{font-size:min(5.200vw,4.600rem)}.escaparate{top:12.400rem;height:calc(100vh - 12.400rem);padding-bottom:1rem}.escaparate::after{display:none}.derecha{margin-left:46%}form{padding-top:3rem}.barra{margin:0;padding-inline:0}}
+@media (min-width:960px) and (max-height:520px){.cabeza,.escaparate{position:static;width:auto;height:auto}.escaparate{height:320px}.derecha{margin-left:0}}
+@media (prefers-reduced-motion:no-preference){.asienta{animation:asienta .45s cubic-bezier(.3,1.500,.5,1);transform-origin:152px 292px}@keyframes asienta{from{transform:scale(1.060,.86)}}.llama{transform-box:fill-box;transform-origin:50% 100%;animation:llama 1.100s ease-in-out infinite alternate}@keyframes llama{to{transform:scale(.86,1.120) skewX(-5deg)}}}
+</style>
+</head>
+<body>
+<main>
+<header class="cabeza">
+  <p class="casa">La Espátula<small>tartas por encargo</small></p>
+  <h1>Monta tu tarta</h1>
+  <p>Elige cómo la quieres, mira el precio y pídela por WhatsApp.</p>
+</header>
+<div class="escaparate"><svg id="tarta" viewBox="0 0 400 330" role="img" aria-label="Dibujo de la tarta">
+  <defs><linearGradient id="sombra"><stop offset="0" stop-color="#3A1D16" stop-opacity=".2"/><stop offset=".22" stop-color="#3A1D16" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".16"/><stop offset=".7" stop-color="#3A1D16" stop-opacity="0"/><stop offset="1" stop-color="#3A1D16" stop-opacity=".24"/></linearGradient></defs>
+  <g class="blonda"><circle cx="200" cy="170" r="172"/><circle cx="372.0" cy="170.0" r="15"/><circle cx="369.9" cy="196.9" r="15"/><circle cx="363.6" cy="223.2" r="15"/><circle cx="353.3" cy="248.1" r="15"/><circle cx="339.2" cy="271.1" r="15"/><circle cx="321.6" cy="291.6" r="15"/><circle cx="301.1" cy="309.2" r="15"/><circle cx="278.1" cy="323.3" r="15"/><circle cx="253.2" cy="333.6" r="15"/><circle cx="226.9" cy="339.9" r="15"/><circle cx="200.0" cy="342.0" r="15"/><circle cx="173.1" cy="339.9" r="15"/><circle cx="146.8" cy="333.6" r="15"/><circle cx="121.9" cy="323.3" r="15"/><circle cx="98.9" cy="309.2" r="15"/><circle cx="78.4" cy="291.6" r="15"/><circle cx="60.8" cy="271.1" r="15"/><circle cx="46.7" cy="248.1" r="15"/><circle cx="36.4" cy="223.2" r="15"/><circle cx="30.1" cy="196.9" r="15"/><circle cx="28.0" cy="170.0" r="15"/><circle cx="30.1" cy="143.1" r="15"/><circle cx="36.4" cy="116.8" r="15"/><circle cx="46.7" cy="91.9" r="15"/><circle cx="60.8" cy="68.9" r="15"/><circle cx="78.4" cy="48.4" r="15"/><circle cx="98.9" cy="30.8" r="15"/><circle cx="121.9" cy="16.7" r="15"/><circle cx="146.8" cy="6.4" r="15"/><circle cx="173.1" cy="0.1" r="15"/><circle cx="200.0" cy="-2.0" r="15"/><circle cx="226.9" cy="0.1" r="15"/><circle cx="253.2" cy="6.4" r="15"/><circle cx="278.1" cy="16.7" r="15"/><circle cx="301.1" cy="30.8" r="15"/><circle cx="321.6" cy="48.4" r="15"/><circle cx="339.2" cy="68.9" r="15"/><circle cx="353.3" cy="91.9" r="15"/><circle cx="363.6" cy="116.8" r="15"/><circle cx="369.9" cy="143.1" r="15"/></g><g class="calado"><circle cx="372.0" cy="170.0" r="5"/><ellipse cx="350.0" cy="170.0" rx="8" ry="4" transform="rotate(0 350.0 170.0)"/><circle cx="369.9" cy="196.9" r="5"/><ellipse cx="348.2" cy="193.5" rx="8" ry="4" transform="rotate(9 348.2 193.5)"/><circle cx="363.6" cy="223.2" r="5"/><ellipse cx="342.7" cy="216.4" rx="8" ry="4" transform="rotate(18 342.7 216.4)"/><circle cx="353.3" cy="248.1" r="5"/><ellipse cx="333.7" cy="238.1" rx="8" ry="4" transform="rotate(27 333.7 238.1)"/><circle cx="339.2" cy="271.1" r="5"/><ellipse cx="321.4" cy="258.2" rx="8" ry="4" transform="rotate(36 321.4 258.2)"/><circle cx="321.6" cy="291.6" r="5"/><ellipse cx="306.1" cy="276.1" rx="8" ry="4" transform="rotate(45 306.1 276.1)"/><circle cx="301.1" cy="309.2" r="5"/><ellipse cx="288.2" cy="291.4" rx="8" ry="4" transform="rotate(54 288.2 291.4)"/><circle cx="278.1" cy="323.3" r="5"/><ellipse cx="268.1" cy="303.7" rx="8" ry="4" transform="rotate(63 268.1 303.7)"/><circle cx="253.2" cy="333.6" r="5"/><ellipse cx="246.4" cy="312.7" rx="8" ry="4" transform="rotate(72 246.4 312.7)"/><circle cx="226.9" cy="339.9" r="5"/><ellipse cx="223.5" cy="318.2" rx="8" ry="4" transform="rotate(81 223.5 318.2)"/><circle cx="200.0" cy="342.0" r="5"/><ellipse cx="200.0" cy="320.0" rx="8" ry="4" transform="rotate(90 200.0 320.0)"/><circle cx="173.1" cy="339.9" r="5"/><ellipse cx="176.5" cy="318.2" rx="8" ry="4" transform="rotate(99 176.5 318.2)"/><circle cx="146.8" cy="333.6" r="5"/><ellipse cx="153.6" cy="312.7" rx="8" ry="4" transform="rotate(108 153.6 312.7)"/><circle cx="121.9" cy="323.3" r="5"/><ellipse cx="131.9" cy="303.7" rx="8" ry="4" transform="rotate(117 131.9 303.7)"/><circle cx="98.9" cy="309.2" r="5"/><ellipse cx="111.8" cy="291.4" rx="8" ry="4" transform="rotate(126 111.8 291.4)"/><circle cx="78.4" cy="291.6" r="5"/><ellipse cx="93.9" cy="276.1" rx="8" ry="4" transform="rotate(135 93.9 276.1)"/><circle cx="60.8" cy="271.1" r="5"/><ellipse cx="78.6" cy="258.2" rx="8" ry="4" transform="rotate(144 78.6 258.2)"/><circle cx="46.7" cy="248.1" r="5"/><ellipse cx="66.3" cy="238.1" rx="8" ry="4" transform="rotate(153 66.3 238.1)"/><circle cx="36.4" cy="223.2" r="5"/><ellipse cx="57.3" cy="216.4" rx="8" ry="4" transform="rotate(162 57.3 216.4)"/><circle cx="30.1" cy="196.9" r="5"/><ellipse cx="51.8" cy="193.5" rx="8" ry="4" transform="rotate(171 51.8 193.5)"/><circle cx="28.0" cy="170.0" r="5"/><ellipse cx="50.0" cy="170.0" rx="8" ry="4" transform="rotate(180 50.0 170.0)"/><circle cx="30.1" cy="143.1" r="5"/><ellipse cx="51.8" cy="146.5" rx="8" ry="4" transform="rotate(189 51.8 146.5)"/><circle cx="36.4" cy="116.8" r="5"/><ellipse cx="57.3" cy="123.6" rx="8" ry="4" transform="rotate(198 57.3 123.6)"/><circle cx="46.7" cy="91.9" r="5"/><ellipse cx="66.3" cy="101.9" rx="8" ry="4" transform="rotate(207 66.3 101.9)"/><circle cx="60.8" cy="68.9" r="5"/><ellipse cx="78.6" cy="81.8" rx="8" ry="4" transform="rotate(216 78.6 81.8)"/><circle cx="78.4" cy="48.4" r="5"/><ellipse cx="93.9" cy="63.9" rx="8" ry="4" transform="rotate(225 93.9 63.9)"/><circle cx="98.9" cy="30.8" r="5"/><ellipse cx="111.8" cy="48.6" rx="8" ry="4" transform="rotate(234 111.8 48.6)"/><circle cx="121.9" cy="16.7" r="5"/><ellipse cx="131.9" cy="36.3" rx="8" ry="4" transform="rotate(243 131.9 36.3)"/><circle cx="146.8" cy="6.4" r="5"/><ellipse cx="153.6" cy="27.3" rx="8" ry="4" transform="rotate(252 153.6 27.3)"/><circle cx="173.1" cy="0.1" r="5"/><ellipse cx="176.5" cy="21.8" rx="8" ry="4" transform="rotate(261 176.5 21.8)"/><circle cx="200.0" cy="-2.0" r="5"/><ellipse cx="200.0" cy="20.0" rx="8" ry="4" transform="rotate(270 200.0 20.0)"/><circle cx="226.9" cy="0.1" r="5"/><ellipse cx="223.5" cy="21.8" rx="8" ry="4" transform="rotate(279 223.5 21.8)"/><circle cx="253.2" cy="6.4" r="5"/><ellipse cx="246.4" cy="27.3" rx="8" ry="4" transform="rotate(288 246.4 27.3)"/><circle cx="278.1" cy="16.7" r="5"/><ellipse cx="268.1" cy="36.3" rx="8" ry="4" transform="rotate(297 268.1 36.3)"/><circle cx="301.1" cy="30.8" r="5"/><ellipse cx="288.2" cy="48.6" rx="8" ry="4" transform="rotate(306 288.2 48.6)"/><circle cx="321.6" cy="48.4" r="5"/><ellipse cx="306.1" cy="63.9" rx="8" ry="4" transform="rotate(315 306.1 63.9)"/><circle cx="339.2" cy="68.9" r="5"/><ellipse cx="321.4" cy="81.8" rx="8" ry="4" transform="rotate(324 321.4 81.8)"/><circle cx="353.3" cy="91.9" r="5"/><ellipse cx="333.7" cy="101.9" rx="8" ry="4" transform="rotate(333 333.7 101.9)"/><circle cx="363.6" cy="116.8" r="5"/><ellipse cx="342.7" cy="123.6" rx="8" ry="4" transform="rotate(342 342.7 123.6)"/><circle cx="369.9" cy="143.1" r="5"/><ellipse cx="348.2" cy="146.5" rx="8" ry="4" transform="rotate(351 348.2 146.5)"/></g><circle class="centro" cx="200" cy="170" r="134" stroke="#BFE3D2" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/>
+  <g id="dibujo"></g>
+</svg></div>
+<div class="derecha">
+<form id="f" novalidate>
+  <fieldset><legend><h2>¿Cuántos sois?</h2></legend>
+    <div class="tallas"><label class="ficha"><input type="radio" name="talla" value="0" aria-label="10 personas, 32 euros"><span><b>10</b><small>32 €</small></span></label><label class="ficha"><input type="radio" name="talla" value="1" checked aria-label="15 personas, 45 euros"><span><b>15</b><small>45 €</small></span></label><label class="ficha"><input type="radio" name="talla" value="2" aria-label="20 personas, 58 euros"><span><b>20</b><small>58 €</small></span></label><label class="ficha"><input type="radio" name="talla" value="3" aria-label="30 personas, 84 euros"><span><b>30</b><small>84 €</small></span></label><label class="ficha"><input type="radio" name="talla" value="4" aria-label="40 personas, 110 euros"><span><b>40</b><small>110 €</small></span></label></div>
+  </fieldset>
+  <div class="grupo"><h2>Por dentro</h2>
+    <fieldset style="margin-bottom:1.200rem"><legend>Bizcocho</legend><div class="fichas"><label class="ficha"><input type="radio" name="bizcocho" value="0" checked><span><i style="--c:#F2D596"></i>Vainilla</span></label><label class="ficha"><input type="radio" name="bizcocho" value="1"><span><i style="--c:#6B3D29"></i>Chocolate</span></label><label class="ficha"><input type="radio" name="bizcocho" value="2"><span><i style="--c:#B0303A"></i>Red velvet</span></label><label class="ficha"><input type="radio" name="bizcocho" value="3"><span><i style="--c:#D9944A"></i>Zanahoria</span></label></div></fieldset>
+    <fieldset style="margin:0"><legend>Relleno</legend><div class="fichas"><label class="ficha"><input type="radio" name="relleno" value="0" checked><span><i style="--c:#FFF9EC"></i>Nata</span></label><label class="ficha"><input type="radio" name="relleno" value="1"><span><i style="--c:#4A2618"></i>Trufa</span></label><label class="ficha"><input type="radio" name="relleno" value="2"><span><i style="--c:#C07A34"></i>Dulce de leche</span></label><label class="ficha"><input type="radio" name="relleno" value="3"><span><i style="--c:#F7E06A"></i>Crema de limón <small>+3 €</small></span></label><label class="ficha"><input type="radio" name="relleno" value="4"><span><i style="--c:#F58B9B"></i>Fresas con nata <small>+4 €</small></span></label></div></fieldset>
+  </div>
+  <div class="grupo"><h2>Por fuera</h2>
+    <fieldset style="margin:0"><legend>Cobertura</legend><div class="fichas"><label class="ficha"><input type="radio" name="fuera" value="0" checked><span>Nata</span></label><label class="ficha"><input type="radio" name="fuera" value="1"><span>Chocolate</span></label><label class="ficha"><input type="radio" name="fuera" value="2"><span>Crema de mantequilla <small>+6 €</small></span></label><label class="ficha"><input type="radio" name="fuera" value="3"><span>Fondant <small>+15 €</small></span></label></div></fieldset>
+    <fieldset id="colores" style="margin:1.200rem 0 0" hidden><legend>Color</legend><div class="fichas"><label class="ficha"><input type="radio" name="color" value="0" checked><span><i style="--c:#F4A6B8"></i>Rosa</span></label><label class="ficha"><input type="radio" name="color" value="1"><span><i style="--c:#8CC4E8"></i>Azul</span></label><label class="ficha"><input type="radio" name="color" value="2"><span><i style="--c:#F9D65C"></i>Amarillo</span></label><label class="ficha"><input type="radio" name="color" value="3"><span><i style="--c:#BFA3E0"></i>Lila</span></label><label class="ficha"><input type="radio" name="color" value="4"><span><i style="--c:#FFFDF7"></i>Blanco</span></label></div></fieldset>
+  </div>
+  <div class="grupo"><h2>Encima</h2>
+    <div class="campo"><label class="etq" for="texto">¿Qué escribimos?</label><input id="texto" maxlength="22" autocomplete="off" placeholder="Felicidades, Lola"></div>
+    <fieldset style="margin:0"><legend>Extras</legend><div class="fichas"><label class="ficha"><input type="checkbox" name="extra" value="velas"><span>Velas <small>+3 €</small></span></label><label class="ficha"><input type="checkbox" name="extra" value="numero"><span>Número con la edad <small>+6 €</small></span></label><label class="ficha"><input type="checkbox" name="extra" value="frutos"><span>Frutos rojos <small>+6 €</small></span></label><label class="ficha"><input type="checkbox" name="extra" value="flores"><span>Flores de azúcar <small>+9 €</small></span></label></div></fieldset>
+    <div class="campo" id="caja-edad" style="margin:1.200rem 0 0" hidden><label class="etq" for="edad">¿Cuántos cumple?</label><input id="edad" inputmode="numeric" maxlength="2" autocomplete="off" style="max-width:7rem"><p class="error" id="error-edad" hidden></p></div>
+  </div>
+  <div class="grupo"><h2>¿Para cuándo?</h2>
+    <div class="campo"><label class="etq" for="dia">Día</label><input id="dia" type="date" aria-describedby="nota-dia"><p class="nota" id="nota-dia">Hacen falta 5 días para prepararla. Cierra los domingos y lunes.</p><p class="error" id="error-dia" hidden></p></div>
+    <fieldset style="margin-bottom:1.200rem"><legend>Hora</legend><div class="fichas"><label class="ficha"><input type="radio" name="hora" value="0" checked><span>Por la mañana</span></label><label class="ficha"><input type="radio" name="hora" value="1"><span>Por la tarde</span></label></div></fieldset>
+    <fieldset style="margin:0"><legend>Entrega</legend><div class="fichas"><label class="ficha"><input type="radio" name="entrega" value="0" checked><span>La recojo yo</span></label><label class="ficha"><input type="radio" name="entrega" value="1"><span>A domicilio <small>+8 €</small></span></label></div></fieldset>
+    <div class="campo" id="caja-dir" style="margin:1.200rem 0 0" hidden><label class="etq" for="dir">¿A qué dirección?</label><input id="dir" autocomplete="street-address"><p class="error" id="error-dir" hidden></p></div>
+  </div>
+  <div class="grupo"><h2>Lo último</h2>
+    <div class="campo"><label class="etq" for="alergia">¿Alguna alergia?</label><input id="alergia" autocomplete="off" placeholder="Por ejemplo, frutos secos"></div>
+    <div class="campo"><label class="etq" for="idea">¿Tienes una idea en la cabeza?</label><textarea id="idea" maxlength="300" placeholder="Por ejemplo, un dinosaurio verde encima"></textarea><p class="nota">Si tienes una foto, mándala después en el mismo chat.</p></div>
+    <div class="campo" style="margin:0"><label class="etq" for="quien">Tu nombre</label><input id="quien" autocomplete="given-name" maxlength="40"><p class="error" id="error-quien" hidden></p></div>
+  </div>
+  <div class="barra"><div aria-live="polite"><output id="total"></output><small>precio orientativo</small></div><button class="boton">Ver mi pedido</button></div>
+</form>
+<footer>La Espátula es una repostería inventada. Los sabores y los precios son de ejemplo.</footer>
+</div>
+</main>
+<dialog id="listo" aria-labelledby="t-listo">
+  <h2 id="t-listo">Así queda tu pedido</h2>
+  <p>Mándalo y La Espátula te confirma el precio y el día.</p>
+  <div class="globo" id="globo"></div>
+  <div class="acciones"><a class="boton" id="wa" target="_blank" rel="noopener">Mandar por WhatsApp</a><button class="boton claro" type="button" id="volver">Cambiar algo</button></div>
+  <p class="nota" style="margin-top:.9rem">Es un ejemplo: WhatsApp te deja elegir a quién mandarlo.</p>
+</dialog>
+<noscript><p style="padding:1rem;text-align:center">Para montar la tarta, activa JavaScript en el navegador.</p></noscript>
+<script>
+const D = {"nombre":"La Espátula","tel":"","antelacion":5,"cierra":[0,1],"llenos":[],"entrega":{"precio":8,"texto":"A domicilio"},"confirma":true,"tallas":[{"p":10,"e":32},{"p":15,"e":45},{"p":20,"e":58},{"p":30,"e":84},{"p":40,"e":110}],"bizcochos":[{"n":"Vainilla","c":"#F2D596"},{"n":"Chocolate","c":"#6B3D29"},{"n":"Red velvet","c":"#B0303A"},{"n":"Zanahoria","c":"#D9944A"}],"rellenos":[{"n":"Nata","c":"#FFF9EC"},{"n":"Trufa","c":"#4A2618"},{"n":"Dulce de leche","c":"#C07A34"},{"n":"Crema de limón","c":"#F7E06A","e":3},{"n":"Fresas con nata","c":"#F58B9B","e":4}],"fuera":[{"id":"nata","n":"Nata"},{"id":"choco","n":"Chocolate"},{"id":"crema","n":"Crema de mantequilla","e":6},{"id":"fondant","n":"Fondant","e":15}],"colores":[{"n":"Rosa","c":"#F4A6B8"},{"n":"Azul","c":"#8CC4E8"},{"n":"Amarillo","c":"#F9D65C"},{"n":"Lila","c":"#BFA3E0"},{"n":"Blanco","c":"#FFFDF7"}],"extras":[{"id":"velas","n":"Velas","e":3},{"id":"numero","n":"Número con la edad","e":6},{"id":"frutos","n":"Frutos rojos","e":6},{"id":"flores","n":"Flores de azúcar","e":9}],"horas":["Por la mañana","Por la tarde"]}, F = '#B5152D', TINTA = '#3A1D16', $ = id => document.getElementById(id), f = $('f');
+const esc = s => s.replace(/[&<>"]/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x])), n1 = x => +x.toFixed(1);
+const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+const mezcla = (a, b, t) => { const A = rgb(a), B = rgb(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+const claro = c => { const [r, g, b] = rgb(c); return .299 * r + .587 * g + .114 * b > 150; };
+const elegido = n => +(f.querySelector('[name=' + n + ']:checked') || { value: 0 }).value;
+function estado() {
+  const ex = [...f.querySelectorAll('[name=extra]:checked')].map(x => x.value), fu = D.fuera[elegido('fuera')], tinta = fu.id === 'crema' || fu.id === 'fondant';
+  return { talla: D.tallas[elegido('talla')], biz: D.bizcochos[elegido('bizcocho')], rel: D.rellenos[elegido('relleno')], fuera: fu, color: tinta ? D.colores[elegido('color')] : null, texto: $('texto').value.trim(), ex, edad: $('edad').value.replace(/\D/g, ''), casa: D.entrega && elegido('entrega') === 1, hora: D.horas[elegido('hora')] };
+}
+const pisosDe = p => p <= 10 ? [[164, 108]] : p <= 15 ? [[206, 112]] : p <= 20 ? [[214, 92], [136, 76]] : p <= 30 ? [[240, 96], [158, 82]] : [[246, 76], [174, 66], [108, 56]];
+
+function dibuja(s) {
+  const X = 152, Y = 292, pisos = pisosDe(s.talla.p), id = s.fuera.id;
+  const col = s.color ? s.color.c : id === 'choco' ? '#5E3120' : '#FFFAEF', osc = mezcla(col, '#3A1D16', id === 'choco' ? .4 : .16), cla = mezcla(col, '#FFFFFF', id === 'choco' ? .14 : .5);
+  const arco = (w, x) => Math.sqrt(Math.max(0, 1 - ((x - X) / (w / 2)) ** 2)) * w * .075;
+  let o = '', y = Y;
+  const W0 = pisos[0][0];
+  o += '<ellipse cx="' + X + '" cy="' + (Y + 6) + '" rx="' + (W0 / 2 + 24) + '" ry="' + n1(W0 * .075 + 9) + '" fill="#E9DDD2"/><ellipse cx="' + X + '" cy="' + (Y + 2) + '" rx="' + (W0 / 2 + 24) + '" ry="' + n1(W0 * .075 + 9) + '" fill="#fff" stroke="' + TINTA + '" stroke-opacity=".18"/>';
+  let t = '';
+  const perlas = (w, yy, r, delante) => { const N = Math.max(6, Math.round(w / (r * 1.750))); let q = ''; for (let i = 0; i <= N; i++) { const x = X - w / 2 + r * .6 + (w - r * 1.200) * i / N, a = arco(w, x); q += '<circle cx="' + n1(x) + '" cy="' + n1(yy + (delante ? a : -a)) + '" r="' + r + '"/>'; } return q; };
+  pisos.forEach(([w, h], k) => {
+    const x0 = X - w / 2, x1 = X + w / 2, yT = y - h, ry = n1(w * .075), cuerpo = 'M' + x0 + ' ' + yT + 'V' + y + 'A' + w / 2 + ' ' + ry + ' 0 0 0 ' + x1 + ' ' + y + 'V' + yT + 'Z';
+    t += '<path d="' + cuerpo + '" fill="' + col + '"/>';
+    if (id === 'crema') for (let i = 1; i < 5; i++) t += '<path d="M' + (x0 + 2) + ' ' + n1(yT + h * i / 5) + 'A' + w / 2 + ' ' + ry + ' 0 0 0 ' + (x1 - 2) + ' ' + n1(yT + h * i / 5) + '" fill="none" stroke="' + (i % 2 ? cla : osc) + '" stroke-opacity=".55" stroke-width="2.500"/>';
+    if (id === 'fondant') t += '<path d="M' + x0 + ' ' + (y - 15) + 'A' + w / 2 + ' ' + ry + ' 0 0 0 ' + x1 + ' ' + (y - 15) + 'V' + y + 'A' + w / 2 + ' ' + ry + ' 0 0 1 ' + x0 + ' ' + y + 'Z" fill="' + (claro(col) ? F : '#fff') + '"/>';
+    t += '<path d="' + cuerpo + '" fill="url(#sombra)"/><ellipse cx="' + X + '" cy="' + yT + '" rx="' + w / 2 + '" ry="' + ry + '" fill="' + cla + '"/>';
+    if (id === 'choco') { t += '<g fill="' + osc + '"><ellipse cx="' + X + '" cy="' + yT + '" rx="' + w / 2 + '" ry="' + ry + '"/>'; const N = Math.round(w / 17), a = w / N; for (let i = 0; i < N; i++) { const x = x0 + a * i, l = 13 + ((i * 7 + k * 5) % 6) * 4.200; t += '<rect x="' + n1(x + a * .12) + '" y="' + n1(yT + arco(w, x + a / 2) - 9) + '" width="' + n1(a * .76) + '" height="' + n1(l + 9) + '" rx="' + n1(a * .38) + '"/>'; } t += '</g><ellipse cx="' + n1(X - w * .12) + '" cy="' + n1(yT - ry * .2) + '" rx="' + n1(w * .24) + '" ry="' + n1(ry * .4) + '" fill="#fff" opacity=".16"/>'; }
+    if (id === 'nata') t += '<g fill="#fff" stroke="' + osc + '" stroke-width="1">' + perlas(w, y - 3, 6.500, 1) + '</g>';
+    if (id === 'crema') t += '<g fill="' + cla + '" stroke="' + osc + '" stroke-width=".8">' + perlas(w, y - 2, 4.500, 1) + '</g>';
+    y = yT;
+  });
+  // el texto, en el piso de abajo
+  const [w, h] = pisos[0], pie = id === 'fondant' ? 15 : id === 'nata' ? 8 : 4, tope = id === 'choco' ? 20 : 6;
+  const pone = s.texto || 'Tu texto';
+  {
+    const pal = pone.split(/\s+/), una = pone.length <= 9 || pal.length < 2 || h < 80; let L = [pone];
+    if (!una) { let m = 1e9; for (let i = 1; i < pal.length; i++) { const a = pal.slice(0, i).join(' '), b = pal.slice(i).join(' '), d = Math.max(a.length, b.length); if (d < m) { m = d; L = [a, b]; } } }
+    const largo = Math.max(...L.map(x => x.length)), alto = h - pie - tope, fs = n1(Math.min(L.length > 1 ? alto / 2.750 : alto / 1.900, 40, (w - 34) / (largo * .54))), cy = Y - pie - alto / 2 + w * .012;
+    L.forEach((x, i) => { const yy = n1(cy + (L.length > 1 ? (i ? fs * .98 : -fs * .34) : fs * .32)); t += '<path id="r' + i + '" d="M' + (X - w / 2) + ' ' + yy + 'A' + w / 2 + ' ' + n1(w * .075) + ' 0 0 0 ' + (X + w / 2) + ' ' + yy + '" fill="none"/><text font-family="Pacifico,cursive" font-size="' + fs + '" fill="' + (claro(col) ? F : '#FFF6E4') + '" text-anchor="middle"' + (s.texto ? '' : ' opacity=".28"') + '><textPath href="#r' + i + '" startOffset="50%">' + esc(x) + '</textPath></text>'; });
+  }
+  // lo de arriba
+  const wT = pisos.at(-1)[0], ryT = wT * .075, num = s.ex.includes('numero');
+  if (id === 'nata') t += '<g fill="#fff" stroke="' + osc + '" stroke-width="1">' + perlas(wT * .94, y, 7, 0) + '</g>';
+  const vela = (x, yy, i) => '<rect x="' + n1(x - 3) + '" y="' + n1(yy - 34) + '" width="6" height="34" rx="1.500" fill="' + (i % 2 ? '#fff' : F) + '" stroke="' + TINTA + '" stroke-opacity=".25" stroke-width=".8"/><path class="llama" style="animation-delay:-' + i * .3 + 's" d="M' + n1(x) + ' ' + n1(yy - 52) + 'c6 8 5 16 0 16s-6-8 0-16z" fill="#FFB01F"/>';
+  if (s.ex.includes('velas')) [-2, -1, 0, 1, 2].filter(i => !num || Math.abs(i) === 2).forEach((i, k) => { t += vela(X + i * (num ? Math.max(wT * .19, 23) : wT * .15), y + (i % 2 ? -ryT * .25 : ryT * .3), k); });
+  if (num) { const d = s.edad || '?'; t += '<path d="M' + X + ' ' + n1(y + 2) + 'v-22" stroke="#C9A77C" stroke-width="4" stroke-linecap="round"/><text x="' + X + '" y="' + n1(y - 12) + '" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="' + (pisos.length > 2 ? 48 : 58) + '" fill="' + F + '" stroke="#fff" stroke-width="7" stroke-linejoin="round" paint-order="stroke">' + d + '</text>'; }
+  if (id === 'nata') t += '<g fill="#fff" stroke="' + osc + '" stroke-width="1">' + perlas(wT * .94, y, 7.500, 1) + '</g>';
+  if (s.ex.includes('frutos')) { const C2 = [F, '#4B2A63', F, '#33477F']; const N = 11; for (let i = 0; i < N; i++) { const a = Math.PI * (.04 + .92 * i / (N - 1)), x = X - Math.cos(a) * wT * .41, yy = y + Math.sin(a) * ryT * .8 - 4, r = i % 2 ? 5.500 : 7.500; t += '<circle cx="' + n1(x) + '" cy="' + n1(yy) + '" r="' + r + '" fill="' + C2[i % 4] + '" stroke="#fff" stroke-opacity=".5" stroke-width=".8"/><circle cx="' + n1(x - r * .3) + '" cy="' + n1(yy - r * .35) + '" r="' + n1(r * .28) + '" fill="#fff" opacity=".75"/>'; } }
+  if (s.ex.includes('flores')) { let yy = Y; const flor = (x, z, r, c) => { let q = ''; for (let i = 0; i < 5; i++) { const a = i * 1.2566 - 1.570; q += '<circle cx="' + n1(x + Math.cos(a) * r * .72) + '" cy="' + n1(z + Math.sin(a) * r * .72) + '" r="' + n1(r * .56) + '"/>'; } return '<g fill="' + c + '" stroke="' + mezcla(c, '#3A1D16', .3) + '" stroke-width=".8">' + q + '</g><circle cx="' + x + '" cy="' + z + '" r="' + n1(r * .34) + '" fill="#F6B93B"/>'; };
+    pisos.forEach(([a, b]) => { const x = X + a / 2 - 10, z = yy - b + a * .03; t += '<path d="M' + (x - 26) + ' ' + (z + 9) + 'q8-12 18-4q-8 10-18 4zM' + (x + 2) + ' ' + (z + 32) + 'q-12-2-10-14q12 2 10 14z" fill="#5E8C4A"/>' + flor(x - 15, z + 1, 9, '#FFFFFF') + flor(x + 3, z + 7, 12, '#F58B9B') + flor(x - 4, z + 23, 8, '#F9D65C'); yy -= b; }); }
+  o += '<g class="' + (dibuja.k !== s.talla.p + id ? 'asienta' : '') + '">' + t + '</g>'; dibuja.k = s.talla.p + id;
+  // la porción, para ver lo de dentro
+  const A = [292, 295], B = [374, 282], E = [344, 266], H = 60, en = (a, z) => n1(A[0] + (B[0] - A[0]) * a) + ' ' + n1(A[1] + (B[1] - A[1]) * a - H * z), banda = (z0, z1, c, a1 = 1) => '<path d="M' + en(0, z0) + 'L' + en(a1, z0) + 'L' + en(a1, z1) + 'L' + en(0, z1) + 'Z" fill="' + c + '"/>';
+  let q = '<ellipse cx="334" cy="296" rx="58" ry="15" fill="#E9DDD2"/><ellipse cx="334" cy="293" rx="58" ry="15" fill="#fff" stroke="' + TINTA + '" stroke-opacity=".18"/>' + banda(0, .93, s.biz.c);
+  [[.05, .2], [.36, .52], [.7, .84]].forEach(([a, b], j) => { for (let i = 0; i < 7; i++) q += '<circle cx="' + en(.08 + i * .13, a + ((i * 5 + j * 3) % 4) / 4 * (b - a)).replace(' ', '" cy="') + '" r="1.300" fill="' + mezcla(s.biz.c, '#3A1D16', .3) + '" opacity=".6"/>'; });
+  q += banda(.25, .35, s.rel.c) + banda(.58, .68, s.rel.c) + '<path d="M' + en(.92, 0) + 'L' + en(1, 0) + 'L' + en(1, 1) + 'L' + en(.92, 1) + 'Z" fill="' + osc + '"/>' + banda(.92, 1, mezcla(col, osc, .4)) + '<path d="M' + en(0, 1) + 'L' + en(1, 1) + 'L' + E[0] + ' ' + (E[1] - H) + 'Z" fill="' + cla + '" stroke="' + osc + '" stroke-width=".8" stroke-linejoin="round"/><path d="M' + en(0, 0) + 'L' + en(1, 0) + 'L' + en(1, 1) + 'L' + E[0] + ' ' + (E[1] - H) + 'L' + en(0, 1) + 'Z" fill="none" stroke="' + TINTA + '" stroke-opacity=".28" stroke-linejoin="round"/>';
+  $('dibujo').innerHTML = o + q;
+  $('tarta').setAttribute('aria-label', 'Dibujo de una tarta para ' + s.talla.p + ' personas, de ' + s.biz.n.toLowerCase() + ' con ' + s.rel.n.toLowerCase() + ', cubierta de ' + s.fuera.n.toLowerCase() + (s.texto ? '. Pone: ' + s.texto : ''));
+}
+const cuenta = s => s.talla.e + (s.biz.e || 0) + (s.rel.e || 0) + (s.fuera.e || 0) + s.ex.reduce((a, i) => a + (D.extras.find(x => x.id === i).e || 0), 0) + (s.casa ? D.entrega.precio : 0);
+function pinta() { const s = estado(); $('colores').hidden = !s.color; $('caja-edad').hidden = !s.ex.includes('numero'); if ($('caja-dir')) $('caja-dir').hidden = !s.casa; $('total').textContent = cuenta(s) + ' €'; dibuja(s); }
+
+// ---------- el día ----------
+const dos = n => String(n).padStart(2, '0'), iso = d => d.getFullYear() + '-' + dos(d.getMonth() + 1) + '-' + dos(d.getDate()), DIAS = ['domingos', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábados'];
+const min = new Date(); min.setDate(min.getDate() + D.antelacion); $('dia').min = iso(min);
+const fecha = v => { const [a, m, d] = v.split('-').map(Number); return new Date(a, m - 1, d); }, bonita = v => fecha(v).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '');
+function fallaDia() { const v = $('dia').value; if (!v) return 'Elige el día.'; if (v < iso(min)) return 'Es muy pronto. El primer día posible es el ' + bonita(iso(min)) + '.'; const n = fecha(v).getDay(); if (D.cierra.includes(n)) return 'Los ' + DIAS[n] + ' está cerrado. Elige otro día.'; if (D.llenos.includes(v)) return 'Ese día ya está completo. Elige otro.'; return ''; }
+const avisa = (id, t) => { $(id).setAttribute('aria-invalid', !!t); const p = $('error-' + id); p.hidden = !t; p.textContent = t; if (t) $(id).setAttribute('aria-describedby', 'error-' + id); return !t; };
+$('dia').addEventListener('change', () => avisa('dia', fallaDia()));
+['edad', 'dir', 'quien'].forEach(i => $(i) && $(i).addEventListener('input', () => avisa(i, '')));
+
+// ---------- el pedido ----------
+function mensaje(s) {
+  const v = id => $(id).value.trim(), ex = s.ex.map(i => i === 'numero' ? 'número ' + s.edad : D.extras.find(x => x.id === i).n.toLowerCase());
+  return ['¡Hola! Soy ' + v('quien') + ' y quiero encargar una tarta.', '', '*Para:* ' + s.talla.p + ' personas', '*Bizcocho:* ' + s.biz.n.toLowerCase(), '*Relleno:* ' + s.rel.n.toLowerCase(), '*Por fuera:* ' + s.fuera.n.toLowerCase() + (s.color ? ', color ' + s.color.n.toLowerCase() : ''), s.texto ? '*Que ponga:* ' + s.texto : 0, ex.length && '*Encima:* ' + ex.join(', '), v('idea') ? '*Idea:* ' + v('idea').replace(/\s+/g, ' ') : 0, '', '*Día:* ' + bonita(v('dia')) + ', ' + s.hora.toLowerCase(), s.casa ? '*Entrega:* a domicilio, en ' + v('dir') : D.entrega ? '*Entrega:* la recojo yo' : 0, '*Alergias:* ' + (v('alergia') || 'ninguna'), '', '*' + (D.confirma ? 'Precio orientativo' : 'Precio') + ':* ' + cuenta(s) + ' €'].filter(x => x === '' || x).join('\n');
+}
+f.addEventListener('input', pinta);
+f.addEventListener('submit', ev => {
+  ev.preventDefault(); const s = estado();
+  const mal = [['edad', s.ex.includes('numero') && !s.edad ? 'Pon la edad para el número.' : ''], ['dia', fallaDia()], ...(D.entrega ? [['dir', s.casa && !$('dir').value.trim() ? 'Pon la dirección de entrega.' : '']] : []), ['quien', $('quien').value.trim() ? '' : 'Pon tu nombre.']].filter(([i, t]) => !avisa(i, t));
+  if (mal.length) return $(mal[0][0]).focus();
+  const t = mensaje(s); $('globo').innerHTML = esc(t).replace(/\*([^*\n]+:)\*/g, '<b>$1</b>'); $('wa').href = 'https://wa.me/' + (D.tel ? '34' + D.tel : '') + '?text=' + encodeURIComponent(t); $('listo').showModal();
+});
+$('volver').addEventListener('click', () => $('listo').close());
+pinta();
+</script>
+</body>
+</html>
